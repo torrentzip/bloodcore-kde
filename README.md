@@ -2,6 +2,8 @@
 
 A dark, glassy, Mac-inspired desktop for KDE Plasma 6: black lacquer, violet and crimson, a bitten apple and an owl.
 
+> **Early version, tested only on CachyOS with Plasma 6.8.4. Back up first.**
+
 ![Desktop](docs/screenshots/desktop.jpg)
 
 | Splash screen | Terminal |

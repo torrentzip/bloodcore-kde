@@ -9,7 +9,7 @@ q=lambda s:json.dumps(s,ensure_ascii=False)[1:-1]
 p=P+'org.mactheme.owl-stats/contents/ui/main.qml'; wr(p,rd(p).replace('@NAME@',q(name)).replace('@TAGLINE@',q(tag)))
 os.makedirs(H+'/.config/fastfetch',exist_ok=True); c=lambda s:q(s).replace('{','{{')
 wr(H+'/.config/fastfetch/noir.jsonc',rd(here+'/terminal/noir.jsonc').replace('@NAME@',c(name)).replace('@TAGLINE@',c(tag)))
-wr(H+'/.config/fastfetch/owl.kitty',rd(here+'/terminal/owl.kitty'))
+wr(H+'/.config/fastfetch/owl.txt',rd(here+'/terminal/owl.txt'))
 def ed(f,*subs):
     s=rd(P+f)
     for a,b,n in subs:

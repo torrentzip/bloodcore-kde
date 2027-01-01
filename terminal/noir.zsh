@@ -20,7 +20,7 @@ typeset -gA ZSH_HIGHLIGHT_STYLES
 for k in command builtin alias function; do ZSH_HIGHLIGHT_STYLES[$k]='fg=#c46eff'; done
 ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=#ff466a' ZSH_HIGHLIGHT_STYLES[path]='fg=#e2d6f6,underline'
 # The owl and system info, once per new Konsole window or tab (not in shells started inside it, or in small splits)
-if [[ -o interactive && "$(</proc/$PPID/comm)" == konsole && $COLUMNS -ge 76 && $LINES -ge 19 ]] && (( $+commands[fastfetch] )); then
+if [[ -o interactive && "$(</proc/$PPID/comm)" == konsole && $COLUMNS -ge 76 && $LINES -ge 20 ]] && (( $+commands[fastfetch] )); then
   fastfetch -c ~/.config/fastfetch/noir.jsonc
 fi
 unset d f k

@@ -1,7 +1,14 @@
 // Shown when Konsole opens (terminal/noir.zsh). By hand: fastfetch -c ~/.config/fastfetch/noir.jsonc
 // No network address here on purpose: the screen is sometimes streamed.
 {
-  "logo": { "type": "raw", "source": "~/.config/fastfetch/owl.kitty", "width": 19, "height": 16, "padding": { "left": 2, "top": 1, "right": 4 } },
+  // owl.txt is plain text: $1-$8 pick the colors below
+  "logo": {
+    "type": "file", "source": "~/.config/fastfetch/owl.txt", "padding": { "left": 1, "top": 0, "right": 3 },
+    "color": {
+      "1": "1;38;2;185;140;255", "2": "1;38;2;140;60;200", "3": "1;38;2;112;78;170", "4": "1;38;2;255;184;48",
+      "5": "1;38;2;255;59;92", "6": "1;38;2;230;150;60", "7": "1;38;2;255;59;92", "8": "1;38;2;196;40;110"
+    }
+  },
   "display": {
     "separator": "  ",
     "color": { "keys": "38;2;255;59;92", "output": "38;2;185;140;255" },

@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Id": "org.mactheme.arch-update",
+        "Name": "Arch Update",
+        "Description": "Update icon with a fixed place on the top bar",
+        "Category": "System Information",
+        "Icon": "cachy-update-blue",
+        "License": "GPL-3.0+",
+        "Version": "1.0"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

@@ -1,0 +1,11 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Id": "org.mactheme.splash-owl",
+        "Name": "Noir Owl",
+        "Description": "An owl bites the apple, and the blood fills the loading bar",
+        "License": "GPL-3.0+",
+        "Version": "1.0"
+    },
+    "X-Plasma-APIVersion": "2"
+}

@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Id": "org.mactheme.desktop-menu",
+        "Name": "Desktop Menu",
+        "Description": "Invisible; adds Open in Terminal Here to the desktop's right-click menu",
+        "Category": "Windows and Tasks",
+        "Icon": "utilities-terminal",
+        "License": "GPL-3.0+",
+        "Version": "1.0"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

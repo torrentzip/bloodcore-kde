@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "name": "Noir glass",
+    "author": "mac-theme",
+    "version": "1"
+  },
+  "renderer": "flat",
+  "surface": {
+    "color": "#00000000",
+    "radius": 20,
+    "gradient": {
+      "direction": "vertical",
+      "stops": [
+        {
+          "position": 0,
+          "color": "#12ffffff"
+        },
+        {
+          "position": 1,
+          "color": "#08ffffff"
+        }
+      ]
+    },
+    "border": {
+      "width": 1,
+      "color": "#30ffffff"
+    }
+  },
+  "shadow": {
+    "color": "#00000000",
+    "size": 8,
+    "xOffset": 0,
+    "yOffset": 0
+  }
+}

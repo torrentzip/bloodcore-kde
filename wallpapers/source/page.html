@@ -1,0 +1,31 @@
+<!doctype html><canvas id=c></canvas><script>
+(async()=>{const q=new URLSearchParams(location.search),N=(k,d)=>+(q.get(k)??d);
+const W=N('w',960),H=N('h',540),S=N('spp',32),P=N('pass',4),T=N('tile',256);
+const say=m=>fetch('/log',{method:'POST',body:String(m)});
+try{const c=document.getElementById('c');const gl=c.getContext('webgl2');if(!gl)throw 'no webgl2';
+const dbg=gl.getExtension('WEBGL_debug_renderer_info');await say(gl.getParameter(dbg?dbg.UNMASKED_RENDERER_WEBGL:gl.RENDERER));
+if(!gl.getExtension('EXT_color_buffer_float'))throw 'no float';gl.getExtension('EXT_float_blend');
+const scene=await(await fetch('/'+(q.get('scene')||'scene')+'.glsl')).text();
+const vs='#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}';
+const main=`
+uniform vec2 R;uniform vec2 O;uniform vec3 win;uniform int seed;uniform vec4 cam;uniform vec3 tgt;out vec4 o;
+void main(){vec2 fc=floor(gl_FragCoord.xy)+O;sd=uint(fc.x)*1973u+uint(fc.y)*9277u+uint(seed)*26699u;rnd();rnd();
+ vec3 ro=tgt+cam.z*vec3(sin(cam.x)*cos(cam.y),sin(cam.y),cos(cam.x)*cos(cam.y));
+ vec3 f=normalize(tgt-ro),r=normalize(cross(f,vec3(0,1,0))),u=cross(r,f);vec3 s=vec3(0);
+ for(int i=0;i<SPP;i++){vec2 j=vec2(rnd()+rnd(),rnd()+rnd())*.75-.25;vec2 uv=(fc+j-.5*R)/R.y*win.z+win.xy-shift;
+  s+=trace(ro,normalize(f*cam.w+r*uv.x+u*uv.y),uv);}
+ o=vec4(s,float(SPP));}`;
+const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(x);return x};
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'#version 300 es\nprecision highp float;precision highp int;\n#define SPP '+P+'\n'+scene+main));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw gl.getProgramInfoLog(pr);
+gl.useProgram(pr);gl.bindVertexArray(gl.createVertexArray());
+const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA32F,T,T);
+const fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tx,0);
+const U=n=>gl.getUniformLocation(pr,n);
+gl.uniform2f(U('R'),W,H);gl.uniform4f(U('cam'),N('yaw',.0),N('pitch',.10),N('dist',5.2),N('zoom',2.));gl.uniform3f(U('tgt'),0,N('ty',.02),0);gl.uniform2f(U('shift'),N('sx',0),N('sy',0));
+gl.uniform1f(U('aspect'),N('asp',W/H));gl.uniform3f(U('win'),N('ox',0),N('oy',0),N('vs',1));gl.uniform1f(U('mask'),N('mask',0));gl.uniform1f(U('ico'),N('ico',0));gl.uniform1f(U('gloss'),N('gloss',1));gl.uniform1f(U('drop'),N('drop',1));gl.uniform1f(U('bgk'),N('bg',.3));await fetch('/begin?w='+W+'&h='+H,{method:'POST'});gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
+const buf=new Float32Array(T*T*4);
+for(let y=0;y<H;y+=T)for(let x=0;x<W;x+=T){gl.viewport(0,0,T,T);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+ gl.uniform2f(U('O'),x,y);for(let k=0;k*P<S;k++){gl.uniform1i(U('seed'),k+1);gl.drawArrays(gl.TRIANGLES,0,3);gl.flush();if(k%4==3)gl.readPixels(0,0,1,1,gl.RGBA,gl.FLOAT,new Float32Array(4));}
+ gl.readPixels(0,0,T,T,gl.RGBA,gl.FLOAT,buf);await fetch(`/tile?x=${x}&y=${y}&t=${T}`,{method:'POST',body:buf.buffer});}
+await fetch('/end',{method:'POST'});}catch(e){await say('ERROR '+e);await fetch('/end?fail=1',{method:'POST'});}})();
+</script>

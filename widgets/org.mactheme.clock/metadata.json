@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Id": "org.mactheme.clock",
+        "Name": "Clock (Mac style)",
+        "Description": "Top bar clock with a glass calendar, made for this desktop",
+        "Category": "Date and Time",
+        "Icon": "preferences-system-time",
+        "License": "GPL-3.0+",
+        "Version": "1.0"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

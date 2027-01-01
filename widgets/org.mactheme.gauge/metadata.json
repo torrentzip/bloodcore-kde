@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Id": "org.mactheme.gauge",
+        "Name": "CPU or GPU gauge (Mac style)",
+        "Description": "Small top bar ring with a glass details popup",
+        "Category": "System Information",
+        "Icon": "utilities-system-monitor",
+        "License": "GPL-3.0+",
+        "Version": "1.0"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

@@ -1,0 +1,14 @@
+{
+    "KPlugin": {
+        "Id": "org.mactheme.punchi-logo",
+        "Name": "PunchiMenu logo",
+        "Description": "Top bar logo that opens the dock's PunchiMenu",
+        "Category": "Application Launchers",
+        "Icon": "cachyos",
+        "License": "GPL-3.0+",
+        "Version": "1.0"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-Provides": ["org.kde.plasma.launchermenu"]
+}

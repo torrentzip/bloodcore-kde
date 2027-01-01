@@ -1,0 +1,33 @@
+# private or machine-specific: never commit
+backup/
+backup*.sh
+*.log
+notes/
+# reference screenshots from Reddit
+*ggygh1*
+# game related
+*runelite*
+*RuneLite*
+*roelite*
+*RoeLite*
+*osrs*
+*OSRS*
+*kuri*
+*Kuri*
+*void-seal*
+# not ours to share: Apple fonts
+*.otf
+*.ttf
+# logins, keys, personal settings
+.env
+*.key
+*.pem
+plasmalogin.conf*
+zshrc.before
+profile-picture*
+# build output
+__pycache__/
+*.pyc
+*.zip
+*.pkg.tar.zst
+*.plasmoid

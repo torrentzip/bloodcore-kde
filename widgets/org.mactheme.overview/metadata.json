@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Id": "org.mactheme.overview",
+        "Name": "Show All Windows (Mac style)",
+        "Description": "Button that spreads out all open windows, like Mission Control",
+        "Category": "Windows and Tasks",
+        "Icon": "view-grid-symbolic",
+        "License": "GPL-3.0+",
+        "Version": "1.0"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Id": "org.mactheme.control-center",
+        "Name": "Control Center (Mac style)",
+        "Description": "macOS-style control center, made for this desktop",
+        "Category": "Utilities",
+        "Icon": "configure",
+        "License": "GPL-3.0+",
+        "Version": "1.0"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

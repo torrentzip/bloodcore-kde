@@ -1,0 +1,86 @@
+// Noir Owl boot screen. Source: the bloodcore-kde repo
+Window.SetBackgroundTopColor(0, 0, 0);
+Window.SetBackgroundBottomColor(0, 0, 0);
+
+STORY = 24; BLINK = 4; BARS = 25;
+// smaller on low-resolution boot screens, so the bar always fits
+k = Window.GetHeight() / 800; if (Window.GetWidth() / 960 < k) k = Window.GetWidth() / 960; if (k > 1) k = 1;
+fun load(name) {
+    img = Image(name);
+    if (k < 1) img = img.Scale(Math.Int(img.GetWidth() * k), Math.Int(img.GetHeight() * k));
+    return img;
+}
+
+leaving = Plymouth.GetMode() == "shutdown" || Plymouth.GetMode() == "reboot";
+
+if (!leaving) { for (i = 0; i < STORY; i++) story[i] = load("story-" + i + ".png"); }
+else story[STORY - 1] = load("story-" + (STORY - 1) + ".png");
+for (i = 0; i < BLINK; i++) blink[i] = load("blink-" + i + ".png");
+if (!leaving) { for (i = 0; i < BARS; i++) bars[i] = load("bar-" + i + ".png"); }
+
+W = story[STORY - 1].GetWidth(); H = story[STORY - 1].GetHeight();
+left = Math.Int(Window.GetX() + Window.GetWidth() / 2 - W / 2);
+top = Math.Int(Window.GetY() + Window.GetHeight() / 2 - H / 2 - 40 * k);
+
+owl = Sprite(); owl.SetPosition(left, top, 1);
+bar = Sprite(); bar.SetPosition(left + 48 * k, top + 536 * k, 2);
+drop_image = load("drop.png"); drop = Sprite(drop_image); drop.SetOpacity(0);
+
+tick = 0; real = 0; shown = 0; last_owl = ""; last_bar = -1;
+
+fun show(kind, n) {
+    if (last_owl != kind + n) {
+        if (kind == "s") owl.SetImage(story[n]); else owl.SetImage(blink[n]);
+        last_owl = kind + n;
+    }
+}
+
+// called 50 times a second
+fun refresh() {
+    tick++;
+    if (leaving) {                      // shutting down: the owl closes its eyes
+        if (tick < 25) show("s", STORY - 1);
+        else { n = Math.Int((tick - 25) / 6); if (n > 3) n = 3; show("b", n); }
+        return;
+    }
+    f = Math.Int(tick * 0.3);           // 15 pictures a second
+    if (f < STORY) show("s", f);
+    else {
+        b = Math.Int((f - STORY) % 50) - 20;    // a blink every 3 seconds or so
+        if (b == 0) show("b", 1); else if (b == 1) show("b", 3); else if (b == 2) show("b", 0); else show("s", STORY - 1);
+    }
+    since = tick - 56;                  // the first drop lets go
+    if (since >= 0) {
+        a = since % 31;
+        if (a < 13) { drop.SetPosition(left + 399 * k, top + (455 + 100 * (a / 13) * (a / 13)) * k, 3); drop.SetOpacity(1); }
+        else drop.SetOpacity(0);
+    }
+    if (since > 13) {
+        creep = 0.9 * (1 - 1 / (1 + (since - 13) / 90));
+        goal = real; if (creep > goal) goal = creep;
+        if (goal > shown) shown += (goal - shown) * 0.06;
+    }
+    n = Math.Int(shown * (BARS - 1) + 0.5);
+    if (n != last_bar) { bar.SetImage(bars[n]); last_bar = n; }
+}
+Plymouth.SetRefreshFunction(refresh);
+
+fun progress(time, amount) { real = amount; }
+Plymouth.SetBootProgressFunction(progress);
+
+// Messages and questions (disk check, disk password), below the scene
+line = Sprite(); line.SetPosition(0, 0, 10);
+fun say(text) {
+    img = Image.Text(text, 0.73, 0.55, 1);
+    line.SetImage(img); line.SetOpacity(1);
+    line.SetPosition(Window.GetX() + Window.GetWidth() / 2 - img.GetWidth() / 2, top + H + 90 * k, 10);
+}
+fun hide(text) { line.SetOpacity(0); }
+fun password(prompt, bullets) { dots = ""; for (i = 0; i < bullets; i++) dots += "* "; say(prompt + "  " + dots); }
+fun question(prompt, entry) { say(prompt + "  " + entry); }
+fun normal() { line.SetOpacity(0); }
+Plymouth.SetMessageFunction(say);
+Plymouth.SetHideMessageFunction(hide);
+Plymouth.SetDisplayPasswordFunction(password);
+Plymouth.SetDisplayQuestionFunction(question);
+Plymouth.SetDisplayNormalFunction(normal);

@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Id": "org.mactheme.discord",
+        "Name": "Discord",
+        "Description": "Discord logo with a call dot; hover to stop streaming, mute or deafen",
+        "Category": "Windows and Tasks",
+        "Icon": "discord",
+        "License": "GPL-3.0+",
+        "Version": "1.0"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

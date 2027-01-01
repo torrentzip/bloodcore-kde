@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Noir Owl
+Description=An owl bites the apple, and the blood fills the loading bar
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/noir-owl
+ScriptFile=/usr/share/plymouth/themes/noir-owl/noir-owl.script

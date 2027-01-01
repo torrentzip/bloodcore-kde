@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Noir PiP",
+  "version": "1.0",
+  "description": "Tells the Noir music widget where the playing video is. Everything stays on this computer.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAndTRHFTBzH8warCcSN5El1fuLxXSEhuAQZt92FTjvqkpLeWLvs8lWwsa+uLH+AsvHJ9ff2HabvWZi4v4PSBq0QQVHFZpkEgTNkoVRKbKPoWqT8BJ7/xEAkbC6CVWNEM7/SUzO92/zOZMhuzAMAW9KzduRTYyxpRL507gmMIdMhY0LSFy2sOAEUDneKJneD7hRJgjk6TaUKDOFdcKYiRxORD/tvjrwhbprVjZZ8s1dc0uh4ro+50i8T6WxSotPhL/y/EFchEyhtsCdllvZ4kYIguJpJQ07JjgU+bf2xPUZxwt6+rJFGRlf4/ASrRNy1NRkelWrtggfhPps/LFYlqtVQIDAQAB",
+  "permissions": ["nativeMessaging"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{ "matches": ["http://*/*", "https://*/*"], "js": ["content.js"], "run_at": "document_idle" }]
+}

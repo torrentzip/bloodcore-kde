@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Id": "org.mactheme.notifications",
+        "Name": "Notifications",
+        "Description": "Small notification list: who and which app, never the message text",
+        "Category": "Windows and Tasks",
+        "Icon": "notifications",
+        "License": "GPL-3.0+",
+        "Version": "1.0"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

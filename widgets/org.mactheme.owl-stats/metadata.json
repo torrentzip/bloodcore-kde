@@ -1,0 +1,13 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Id": "org.mactheme.owl-stats",
+    "Name": "Noir Owl",
+    "Description": "The owl from the splash screen, with CPU, GPU and memory as tubes of blood. Glass by the Liquid Glass widgets (jaxparrow07, GPL-3.0).",
+    "Category": "System Information",
+    "Icon": "utilities-system-monitor",
+    "License": "GPL-3.0",
+    "Version": "1.0"
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

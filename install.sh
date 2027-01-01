@@ -28,7 +28,7 @@ if ((${#missing[@]})); then
     echo "On Arch or CachyOS: sudo pacman -S --needed git curl python kvantum cmake extra-cmake-modules base-devel gettext unzip zip"; exit 1
 fi
 for c in zsh fastfetch fzf konsole; do command -v $c >/dev/null || echo "Optional, not found: $c (terminal look)"; done
-fc-list 2>/dev/null | grep -qi 'MesloLGS' || echo "Optional, not found: MesloLGS Nerd Font (terminal and owl text; Arch: ttf-meslo-nerd)"
+[[ -n $(fc-list 2>/dev/null | grep -i 'MesloLGS') ]] || echo "Optional, not found: MesloLGS Nerd Font (terminal and owl text; Arch: ttf-meslo-nerd)"
 ((check)) && exit 0
 if ((!yes)); then
     echo; echo "This changes your Plasma theme, icons, terminal, splash and lock screen$( ((layout)) && echo ', and REPLACES your panels and desktop widgets')."
